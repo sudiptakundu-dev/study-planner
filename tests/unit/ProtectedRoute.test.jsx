@@ -1,3 +1,4 @@
+
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -13,8 +14,11 @@ function renderWithAuth(authValue, initialEntry) {
           <Route element={<GuestRoute />}>
             <Route path="/login" element={<div>Login Page</div>} />
           </Route>
+
           <Route path="/verify-email" element={<div>Verify Email Page</div>} />
+
           <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<div>Dashboard Page</div>} />
             <Route path="/profile" element={<div>Profile Page</div>} />
           </Route>
         </Routes>
@@ -29,6 +33,7 @@ describe('Route guards', () => {
       { isAuthenticated: false, isEmailVerified: false, loading: false },
       '/profile'
     );
+
     expect(screen.getByText('Login Page')).toBeInTheDocument();
   });
 
@@ -37,14 +42,21 @@ describe('Route guards', () => {
       { isAuthenticated: true, isEmailVerified: false, loading: false },
       '/profile'
     );
+
     expect(screen.getByText('Verify Email Page')).toBeInTheDocument();
   });
 
   it('allows authenticated and verified users to access protected routes', () => {
     renderWithAuth(
-      { isAuthenticated: true, isEmailVerified: true, loading: false, logout: vi.fn() },
+      {
+        isAuthenticated: true,
+        isEmailVerified: true,
+        loading: false,
+        logout: vi.fn(),
+      },
       '/profile'
     );
+
     expect(screen.getByText('Profile Page')).toBeInTheDocument();
   });
 
@@ -53,6 +65,7 @@ describe('Route guards', () => {
       { isAuthenticated: true, isEmailVerified: true, loading: false },
       '/login'
     );
-    expect(screen.getByText('Profile Page')).toBeInTheDocument();
+
+    expect(screen.getByText('Dashboard Page')).toBeInTheDocument();
   });
 });

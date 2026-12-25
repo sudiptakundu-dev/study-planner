@@ -15,7 +15,7 @@ export function GuestRoute() {
   }
 
   if (isAuthenticated && isEmailVerified) {
-    const destination = location.state?.from?.pathname || '/profile';
+    const destination = location.state?.from?.pathname || '/dashboard';
     return <Navigate to={destination} replace />;
   }
 

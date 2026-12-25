@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { AppLayout } from './layouts/AppLayout';
@@ -10,6 +11,10 @@ import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 import { GuestRoute } from './routes/GuestRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
+import { DashboardPage } from './pages/dashboard/DashboardPage';
+import { CreateRoadmapPage } from './pages/roadmaps/CreateRoadmapPage';
+import { MyRoadmapsPage } from './pages/roadmaps/MyRoadmapsPage';
+import { RoadmapDetailPage } from './pages/roadmaps/RoadmapDetailPage';
 
 export default function App() {
   return (
@@ -28,12 +33,17 @@ export default function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/profile" element={<ProfilePage />} />
+
+              <Route path="/roadmaps/:roadmapId" element={<RoadmapDetailPage />} />
+              <Route path="/roadmaps" element={<MyRoadmapsPage />} />
+              <Route path="/roadmaps/new" element={<CreateRoadmapPage />} />
             </Route>
           </Route>
 
-          <Route path="/" element={<Navigate to="/profile" replace />} />
-          <Route path="*" element={<Navigate to="/profile" replace />} />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
